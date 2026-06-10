@@ -1,0 +1,73 @@
+═══════════════════════════════════════════════════════════
+  URL SHORTENER - QUICK START GUIDE
+═══════════════════════════════════════════════════════════
+
+📌 EASY START (RECOMMENDED):
+
+1. Make sure Docker Desktop is running
+2. Run: start.bat (double-click)
+3. Wait for "READY! Application started" message
+4. Browser will open automatically
+5. If not - go to http://localhost:5173
+
+═══════════════════════════════════════════════════════════
+
+🌐 APPLICATION ADDRESSES:
+
+Frontend (main):     http://localhost:5173
+Backend API:         http://localhost:3000
+Database:            localhost:5432
+
+═══════════════════════════════════════════════════════════
+
+✅ HOW TO USE:
+
+1. Open http://localhost:5173
+2. Enter a long URL (e.g., https://github.com)
+3. Click "Shorten Link"
+4. Get TWO links:
+   - Short link for sharing
+   - Stats link to view analytics
+5. Copy the short link and share it
+6. Click stats link to view detailed analytics
+
+═══════════════════════════════════════════════════════════
+
+🛑 STOPPING:
+
+- Close "Backend Server" and "Frontend Server" windows
+- Or press Ctrl+C in each window
+
+To stop PostgreSQL:
+  docker compose down
+
+═══════════════════════════════════════════════════════════
+
+⚠️ TROUBLESHOOTING:
+
+1. "Docker not found"
+   → Install Docker Desktop from docker.com
+
+2. "Port already in use"
+   → Kill process on port:
+     netstat -ano | findstr :5173
+     taskkill /PID <number> /F
+
+3. "Database connection failed"
+   → Restart Docker:
+     docker compose down
+     docker compose up -d
+
+4. "Modules not found"
+   → Reinstall dependencies:
+     npm install
+
+═══════════════════════════════════════════════════════════
+
+📝 ADDITIONAL INFO:
+
+- View DB: cd server && npm run prisma:studio
+- Documentation: README.md
+- Stack: React, Redux, Node.js, Express, PostgreSQL, Prisma
+
+═══════════════════════════════════════════════════════════
