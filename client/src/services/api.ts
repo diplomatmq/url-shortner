@@ -1,14 +1,34 @@
-import axios from 'axios';
-import { Stats } from '../types';
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { Stats, ShortenUrlResponse, AnalyticsResponse } from '../types';
 
-const API_URL = '/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api';
 
-export const shortenUrl = async (url: string) => {
-  const response = await axios.post(`${API_URL}/shorten`, { url });
-  return response.data;
-};
+export const api = createApi({
+  reducerPath: 'api',
+  baseQuery: fetchBaseQuery({ baseUrl: API_BASE_URL }),
+  tagTypes: ['Stats', 'Analytics'],
+  endpoints: (builder) => ({
+    shortenUrl: builder.mutation<ShortenUrlResponse, string>({
+      query: (url) => ({
+        url: '/shorten',
+        method: 'POST',
+        body: { url },
+      }),
+    }),
+    getStats: builder.query<Stats, { statsCode: string; limit?: number; offset?: number }>({
+      query: ({ statsCode, limit = 50, offset = 0 }) => 
+        `/stats/${statsCode}?limit=${limit}&offset=${offset}`,
+      providesTags: ['Stats'],
+    }),
+    getAnalytics: builder.query<AnalyticsResponse, string>({
+      query: (statsCode) => `/analytics/${statsCode}`,
+      providesTags: ['Analytics'],
+    }),
+  }),
+});
 
-export const getStats = async (statsCode: string): Promise<Stats> => {
-  const response = await axios.get(`${API_URL}/stats/${statsCode}`);
-  return response.data;
-};
+export const {
+  useShortenUrlMutation,
+  useGetStatsQuery,
+  useGetAnalyticsQuery,
+} = api;

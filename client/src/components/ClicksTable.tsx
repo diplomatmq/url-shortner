@@ -1,19 +1,11 @@
 import { Click } from '../types';
+import { formatDate } from '../utils/dateFormat';
 
 interface ClicksTableProps {
   clicks: Click[];
 }
 
 function ClicksTable({ clicks }: ClicksTableProps) {
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleString('ru-RU', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
 
   return (
     <div className="overflow-x-auto">

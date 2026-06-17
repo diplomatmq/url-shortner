@@ -1,12 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
-import urlReducer from './slices/urlSlice';
-import statsReducer from './slices/statsSlice';
+import { api } from '../services/api';
 
 export const store = configureStore({
   reducer: {
-    url: urlReducer,
-    stats: statsReducer,
+    [api.reducerPath]: api.reducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(api.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

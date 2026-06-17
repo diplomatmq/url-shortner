@@ -23,14 +23,16 @@ export const redirect = async (req: Request, res: Response) => {
     const userAgent = req.headers['user-agent'] || '';
     const { browser, browserVersion, os, device } = parseUserAgent(userAgent);
 
-    await clickService.recordClick({
+    clickService.recordClick({
       urlId: url.id,
       ip,
       browser,
       browserVersion,
       os,
       device,
-      userAgent
+      userAgent,
+    }).catch((error) => {
+      console.error('Failed to record click:', error);
     });
 
     res.redirect(url.originalUrl);

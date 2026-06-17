@@ -1,8 +1,8 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
-import { Stats } from '../types';
+import { Analytics } from '../types';
 
 interface AnalyticsChartsProps {
-  analytics: Stats['analytics'];
+  analytics: Analytics;
 }
 
 const PASTEL_COLORS = ['#ffd6e8', '#d6e9ff', '#e8d6ff', '#d6ffe9', '#fff9d6', '#ffe9d6'];

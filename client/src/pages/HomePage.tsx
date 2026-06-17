@@ -1,24 +1,25 @@
 import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../store';
-import { createShortUrl, clearResult } from '../store/slices/urlSlice';
+import { useShortenUrlMutation } from '../store/slices/urlSlice';
 import ResultCard from '../components/ResultCard';
 
 function HomePage() {
   const [url, setUrl] = useState('');
-  const dispatch = useDispatch<AppDispatch>();
-  const { loading, error, result } = useSelector((state: RootState) => state.url);
+  const [shortenUrl, { data: result, isLoading, error, reset }] = useShortenUrlMutation();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (url.trim()) {
-      dispatch(createShortUrl(url));
+      try {
+        await shortenUrl(url).unwrap();
+      } catch (err) {
+        console.error('Failed to shorten URL:', err);
+      }
     }
   };
 
   const handleReset = () => {
     setUrl('');
-    dispatch(clearResult());
+    reset();
   };
 
   return (
@@ -29,7 +30,7 @@ function HomePage() {
             URL Shortener
           </h1>
           <p className="text-gray-600 text-lg">
-            Сократите длинные ссылки и получите подробную статистику переходов
+            Shorten long URLs and get detailed click analytics
           </p>
         </div>
 
@@ -38,7 +39,7 @@ function HomePage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label htmlFor="url" className="block text-sm font-medium text-gray-700 mb-2">
-                  Введите URL для сокращения
+                  Enter URL to shorten
                 </label>
                 <input
                   type="url"
@@ -53,16 +54,18 @@ function HomePage() {
 
               {error && (
                 <div className="bg-red-100 text-red-700 px-4 py-3 rounded-xl">
-                  {error}
+                  {'data' in error && error.data && typeof error.data === 'object' && 'error' in error.data
+                    ? String(error.data.error)
+                    : 'Failed to shorten URL'}
                 </div>
               )}
 
               <button
                 type="submit"
-                disabled={loading}
+                disabled={isLoading}
                 className="w-full bg-gradient-to-r from-pastel-purple to-pastel-blue text-gray-800 font-semibold py-3 px-6 rounded-xl hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? 'Сокращаем...' : 'Сократить ссылку'}
+                {isLoading ? 'Shortening...' : 'Shorten Link'}
               </button>
             </form>
           ) : (
@@ -72,7 +75,7 @@ function HomePage() {
                 onClick={handleReset}
                 className="w-full mt-6 bg-gradient-to-r from-pastel-pink to-pastel-peach text-gray-800 font-semibold py-3 px-6 rounded-xl hover:shadow-lg transition-all"
               >
-                Сократить ещё одну ссылку
+                Shorten Another Link
               </button>
             </div>
           )}
